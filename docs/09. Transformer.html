@@ -682,7 +682,7 @@ Tmal pel sfde t pWed t t s t cthake pan.xen checarn </code></pre>
 <li>세 번째 입력 위치에서는 첫 번째부터 세 번째 문자까지를 이용해 네 번째 문자를 예측</li>
 <li>네 번째 이후의 문자를 미리 참조하면 정답을 훔쳐보는 것</li>
 </ul>
-<p>causal mask는 각 위치가 자기 자신과 과거 위치만 보게 만든다.</p>
+<p>Causal mask는 각 위치가 현재와 이전 위치의 문자만 참조하도록 한다. 순방향 LSTM 디코더에서는 각 시점의 상태가 현재 입력과 이전 상태로 결정되므로, 순환 구조 자체가 이 제약을 만족한다.</p>
 <pre class="text"><code>볼 수 있음: O, 볼 수 없음: X
 
           key 위치
