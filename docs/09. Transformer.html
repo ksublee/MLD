@@ -707,6 +707,16 @@ query 5   O  O  O  O  O</code></pre>
 <li><code>return_attention_scores=True</code>: 출력과 함께 attention weight 행렬도 반환</li>
 <li>출력의 마지막 차원은 <code>key_dim</code>이 아니라 query의 마지막 차원(여기서는 8)으로 다시 투영된다</li>
 </ul>
+<div id="fig-mha-dimensions" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mha-dimensions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/mha_dimensions.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mha-dimensions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.2: MultiHeadAttention 예제의 헤드 개수, 헤드당 Query·Key 차원, 기본 출력 dim.
+</figcaption>
+</figure>
+</div>
 <div id="7bd873ae" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-08-31T07:06:31.689406Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-08-31T07:06:31.689406Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-08-31T07:06:32.038267Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-08-31T07:06:32.036242Z&quot;}}" data-execution_count="8">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>demo_x <span class="op">=</span> tf.random.normal((<span class="dv">1</span>, <span class="dv">6</span>, <span class="dv">8</span>))</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>att <span class="op">=</span> layers.MultiHeadAttention(num_heads<span class="op">=</span><span class="dv">2</span>, key_dim<span class="op">=</span><span class="dv">4</span>)</span>
@@ -780,7 +790,7 @@ Input Tensor → [Linear projection (Dense Layer) for Value (W_v)] → Values (V
 <img src="figures/causal_multi_head_self_attention.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-causal-multi-head-self-attention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.2: Causal multi-head self-attention의 작업 흐름. 행렬 크기는 배치 차원을 생략해 표시했다.
+Figure&nbsp;9.3: Causal multi-head self-attention의 작업 흐름. 행렬 크기는 배치 차원을 생략해 표시했다.
 </figcaption>
 </figure>
 </div>
@@ -844,7 +854,7 @@ h  →  LayerNorm  →  Feed-Forward Network  →  (+)  → 출력(residual 2)
 <img src="figures/pre_ln_transformer_block.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transformer-block-pre-ln-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.3: Pre-LN Transformer 블록과 두 잔차 연결.
+Figure&nbsp;9.4: Pre-LN Transformer 블록과 두 잔차 연결.
 </figcaption>
 </figure>
 </div>
