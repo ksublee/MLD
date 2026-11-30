@@ -825,6 +825,16 @@ x_t = \underbrace{E(\text{token}_t)}_{\text{무슨 문자인가}} + \underbrace{
 <li><code>__init__</code>: 사용할 부품을 미리 만들어 둔다 (여기서는 <code>Embedding</code> 두 개)</li>
 <li><code>call</code>: 입력이 들어올 때마다 실제 계산을 수행한다</li>
 </ul>
+<div id="fig-token-position-embedding" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-token-position-embedding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/token_position_embedding.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-token-position-embedding-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.4: 문자 벡터에 해당 위치의 벡터를 더해 출력 벡터를 만든다.
+</figcaption>
+</figure>
+</div>
 <div id="tf-tokpos" class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="kw">class</span> TokenAndPositionEmbedding(layers.Layer):</span>
 <span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> <span class="fu">__init__</span>(<span class="va">self</span>, block_size, vocab_size, n_embd):</span>
@@ -854,7 +864,7 @@ h  →  LayerNorm  →  Feed-Forward Network  →  (+)  → 출력(residual 2)
 <img src="figures/pre_ln_transformer_block.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transformer-block-pre-ln-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.4: Pre-LN Transformer 블록과 두 잔차 연결.
+Figure&nbsp;9.5: Pre-LN Transformer 블록과 두 잔차 연결.
 </figcaption>
 </figure>
 </div>
