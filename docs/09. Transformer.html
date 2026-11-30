@@ -541,6 +541,16 @@ To learn a transformer, </code></pre>
 <li>이 30개 값은 <code>a</code> 다음에 각 문자가 올 <strong>점수</strong>이며, 학습은 이 표를 채우는 과정</li>
 </ul>
 <p>점수는 아직 확률이 아니다(합이 1이 아니고 음수도 가능). 이런 값을 <strong>logit</strong>이라 부르며, attention에서 score를 가중치로 바꿀 때처럼 softmax를 취해야 확률이 된다. 모델이 logit을 출력하므로 손실 함수에도 <code>from_logits=True</code>를 지정한다.</p>
+<div id="fig-bigram-row-lookup" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-bigram-row-lookup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/bigram_row_lookup.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-bigram-row-lookup-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;9.1: Bigram 모델은 현재 문자의 ID로 가중치 행렬에서 한 행을 읽는다. 이 행의 점수에 softmax를 적용하면 다음 문자 확률을 얻는다.
+</figcaption>
+</figure>
+</div>
 <p>이 모델은 문맥을 길게 보지 못한다.</p>
 <p>따라서 나중에 만들 Transformer가 무엇을 개선하는지 비교하는 기준점이 된다.</p>
 <div id="2be17e28" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-08-31T07:06:28.423429Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-08-31T07:06:28.423429Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-08-31T07:06:28.576163Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-08-31T07:06:28.574147Z&quot;}}" data-execution_count="5">
@@ -770,7 +780,7 @@ Input Tensor → [Linear projection (Dense Layer) for Value (W_v)] → Values (V
 <img src="figures/causal_multi_head_self_attention.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-causal-multi-head-self-attention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.1: Causal multi-head self-attention의 작업 흐름. 행렬 크기는 배치 차원을 생략해 표시했다.
+Figure&nbsp;9.2: Causal multi-head self-attention의 작업 흐름. 행렬 크기는 배치 차원을 생략해 표시했다.
 </figcaption>
 </figure>
 </div>
@@ -834,7 +844,7 @@ h  →  LayerNorm  →  Feed-Forward Network  →  (+)  → 출력(residual 2)
 <img src="figures/pre_ln_transformer_block.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-transformer-block-pre-ln-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;9.2: Pre-LN Transformer 블록과 두 잔차 연결.
+Figure&nbsp;9.3: Pre-LN Transformer 블록과 두 잔차 연결.
 </figcaption>
 </figure>
 </div>
