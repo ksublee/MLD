@@ -1132,6 +1132,16 @@ start_token                             ↓
        → [Attention] (decoder_outputs, encoder_ouputs) → context → [Concatenate] ([context, decoder_outputs]) → [Trained Dense]
           → next_value 
                                   (Repeat)</code></pre>
+<div id="fig-attention-encoder-decoder-prediction" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-attention-encoder-decoder-prediction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="figures/attention_encoder_decoder_prediction.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-attention-encoder-decoder-prediction-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;8.2: 인코더 출력은 모든 스텝에서 공유한다. 다음 스텝에는 직전 예측값과 LSTM 상태를 전달한다.
+</figcaption>
+</figure>
+</div>
 <div id="b673214b-0dd4-4b26-ac02-99be68145537" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;execution&quot;,&quot;value&quot;:{&quot;iopub.execute_input&quot;:&quot;2026-07-22T01:13:32.428998Z&quot;,&quot;iopub.status.busy&quot;:&quot;2026-07-22T01:13:32.427999Z&quot;,&quot;iopub.status.idle&quot;:&quot;2026-07-22T01:13:32.980246Z&quot;,&quot;shell.execute_reply&quot;:&quot;2026-07-22T01:13:32.978724Z&quot;}}" data-execution_count="27">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb41"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -1475,7 +1485,7 @@ decoder_input → [Decoder LSTM] (uses state_h, state_c) → decoder_outputs
 <img src="figures/encoder_decoder_cross_attention.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:100.0%">
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-encoder-decoder-cross-attention-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;8.2: Cross-attention을 적용한 LSTM 인코더–디코더 구조. 행렬 크기는 배치 차원을 생략해 표시했다.
+Figure&nbsp;8.3: Cross-attention을 적용한 LSTM 인코더–디코더 구조. 행렬 크기는 배치 차원을 생략해 표시했다.
 </figcaption>
 </figure>
 </div>
