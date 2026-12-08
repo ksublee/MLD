@@ -820,7 +820,7 @@ Figure&nbsp;9.5: Causal multi-head self-attention의 작업 흐름. 행렬 크�
 </section>
 <section id="transformer-block-만들기" class="level2" data-number="9.8">
 <h2 data-number="9.8" class="anchored" data-anchor-id="transformer-block-만들기"><span class="header-section-number">9.8</span> Transformer block 만들기</h2>
-<p>이제 작은 GPT 모델을 구성한다. GPT는 encoder-decoder가 아니라 decoder-only 구조를 사용한다.</p>
+<p>이제 작은 GPT 모델을 구성한다. GPT는 encoder-decoder가 아니라 decoder-only 구조를 사용한다. 일반적인 GPT는 Transformer 블록을 여러 개 직렬로 쌓고, 이 예제는 블록을 1개만 사용한다.</p>
 <p>다음 구성 요소를 순서대로 쌓는다.</p>
 <ol type="1">
 <li>token embedding: 문자 번호를 벡터로 변환</li>
@@ -953,7 +953,7 @@ Figure&nbsp;9.7: Pre-LN Transformer 블록과 두 잔차 연결.
 <li>Transformer block은 shape을 바꾸지 않으므로 <code>n_layer</code>만큼 그대로 쌓을 수 있고, 모두 지난 뒤 <code>LayerNormalization</code>을 한 번 더 두는 것이 Pre-LN의 관례다</li>
 <li>마지막 <code>Dense(vocab_size)</code>가 32차원 표현을 30개 문자의 점수로 바꾼다</li>
 </ul>
-<p>Bigram에서는 <code>a</code>가 어디에 나오든 같은 행을 사용했지만, Transformer에서는 앞에 무엇이 있었는지에 따라 같은 <code>a</code>의 벡터가 달라진다. 문맥을 사용하게 되는 지점이 바로 여기다.</p>
+<p>Bigram은 <code>ca</code>와 <code>ba</code>에서 모두 마지막 문자 <code>a</code>만 보고 다음 문자를 예측한다. Transformer는 self-attention으로 앞의 <code>c</code>나 <code>b</code>도 참고하므로 두 경우에 다음 문자 후보의 점수가 달라질 수 있다.</p>
 <p>빠르게 실행하기 위해 훈련 자료의 앞부분 960개만 사용한다. 더 오래 학습하려면 이 개수를 늘리거나 <code>X_train</code> 전체를 사용하고, <code>n_layer</code>(층 수)와 <code>n_embd</code>(임베딩 차원), epoch 수를 늘리면 생성 결과가 좋아진다.</p>
 <div id="fig-tiny-gpt-architecture" class="quarto-float quarto-figure quarto-figure-center anchored" data-fig-align="center">
 <figure class="quarto-float quarto-float-fig figure">
